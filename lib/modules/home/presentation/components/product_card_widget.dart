@@ -61,7 +61,7 @@ class ProductCardWidget extends StatelessWidget {
                           Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                ProductReviewWidget(rating: product.rating),
+                                Flexible(child: ProductReviewWidget(rating: product.rating)),
                                 HomeFavoriteButtonWidget(
                                     key: Key(ProductCardTAGs.favoriteBT),
                                     active:store.favorites.contains(product),

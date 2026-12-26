@@ -17,22 +17,6 @@ mixin _$HomeStore on HomeStoreBase, Store {
               name: 'HomeStoreBase.productsFiltered'))
       .value;
 
-  late final _$debounceAtom =
-      Atom(name: 'HomeStoreBase.debounce', context: context);
-
-  @override
-  Timer? get debounce {
-    _$debounceAtom.reportRead();
-    return super.debounce;
-  }
-
-  @override
-  set debounce(Timer? value) {
-    _$debounceAtom.reportWrite(value, super.debounce, () {
-      super.debounce = value;
-    });
-  }
-
   late final _$filterAtom =
       Atom(name: 'HomeStoreBase.filter', context: context);
 
@@ -129,11 +113,35 @@ mixin _$HomeStore on HomeStoreBase, Store {
     });
   }
 
+  late final _$initAsyncAction =
+      AsyncAction('HomeStoreBase.init', context: context);
+
+  @override
+  Future<void> init() {
+    return _$initAsyncAction.run(() => super.init());
+  }
+
+  late final _$loadProductsAsyncAction =
+      AsyncAction('HomeStoreBase.loadProducts', context: context);
+
+  @override
+  Future<void> loadProducts() {
+    return _$loadProductsAsyncAction.run(() => super.loadProducts());
+  }
+
+  late final _$loadFavoritesAsyncAction =
+      AsyncAction('HomeStoreBase.loadFavorites', context: context);
+
+  @override
+  Future<void> loadFavorites() {
+    return _$loadFavoritesAsyncAction.run(() => super.loadFavorites());
+  }
+
   late final _$addFavoriteAsyncAction =
       AsyncAction('HomeStoreBase.addFavorite', context: context);
 
   @override
-  Future addFavorite({required ProductEntity value}) {
+  Future<void> addFavorite({required ProductEntity value}) {
     return _$addFavoriteAsyncAction.run(() => super.addFavorite(value: value));
   }
 
@@ -141,24 +149,16 @@ mixin _$HomeStore on HomeStoreBase, Store {
       AsyncAction('HomeStoreBase.removeFavorite', context: context);
 
   @override
-  Future removeFavorite({required ProductEntity value}) {
+  Future<void> removeFavorite({required ProductEntity value}) {
     return _$removeFavoriteAsyncAction
         .run(() => super.removeFavorite(value: value));
-  }
-
-  late final _$initAsyncAction =
-      AsyncAction('HomeStoreBase.init', context: context);
-
-  @override
-  Future init() {
-    return _$initAsyncAction.run(() => super.init());
   }
 
   late final _$HomeStoreBaseActionController =
       ActionController(name: 'HomeStoreBase', context: context);
 
   @override
-  dynamic setErrorMessage(String value) {
+  void setErrorMessage(String value) {
     final _$actionInfo = _$HomeStoreBaseActionController.startAction(
         name: 'HomeStoreBase.setErrorMessage');
     try {
@@ -169,18 +169,7 @@ mixin _$HomeStore on HomeStoreBase, Store {
   }
 
   @override
-  dynamic setFilter(String value) {
-    final _$actionInfo = _$HomeStoreBaseActionController.startAction(
-        name: 'HomeStoreBase.setFilter');
-    try {
-      return super.setFilter(value);
-    } finally {
-      _$HomeStoreBaseActionController.endAction(_$actionInfo);
-    }
-  }
-
-  @override
-  dynamic setLoading(bool value) {
+  void setLoading(bool value) {
     final _$actionInfo = _$HomeStoreBaseActionController.startAction(
         name: 'HomeStoreBase.setLoading');
     try {
@@ -191,9 +180,30 @@ mixin _$HomeStore on HomeStoreBase, Store {
   }
 
   @override
+  void setFilter(String value) {
+    final _$actionInfo = _$HomeStoreBaseActionController.startAction(
+        name: 'HomeStoreBase.setFilter');
+    try {
+      return super.setFilter(value);
+    } finally {
+      _$HomeStoreBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void _setProductsSearching(List<ProductEntity> value) {
+    final _$actionInfo = _$HomeStoreBaseActionController.startAction(
+        name: 'HomeStoreBase._setProductsSearching');
+    try {
+      return super._setProductsSearching(value);
+    } finally {
+      _$HomeStoreBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   String toString() {
     return '''
-debounce: ${debounce},
 filter: ${filter},
 errorMessage: ${errorMessage},
 loading: ${loading},

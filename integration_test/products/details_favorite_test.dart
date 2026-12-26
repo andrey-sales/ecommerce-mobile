@@ -1,7 +1,6 @@
 import 'package:ecommerce/modules/home/domain/tags/details_page_tags.dart';
 import 'package:ecommerce/modules/home/domain/tags/product_page_tags.dart';
 import 'package:ecommerce/modules/home/presentation/components/home_favorite_button_widget.dart';
-import 'package:ecommerce/modules/home/presentation/components/product_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';

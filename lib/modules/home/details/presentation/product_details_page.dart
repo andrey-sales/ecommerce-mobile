@@ -1,4 +1,3 @@
-import 'package:ecommerce/core/styles/color_style.dart';
 import 'package:ecommerce/modules/home/details/presentation/components/details_category_widget.dart';
 import 'package:ecommerce/modules/home/details/presentation/components/details_description_widget.dart';
 import 'package:ecommerce/modules/home/details/presentation/components/details_image_widget.dart';
@@ -56,7 +55,7 @@ class ProductDetailsPage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          ProductReviewWidget(rating: product.rating),
+                          Flexible(child: ProductReviewWidget(rating: product.rating)),
                           DetailsPriceWidget(price: product.price)
                         ]),
                     DetailsCategoryWidget(category: product.category),

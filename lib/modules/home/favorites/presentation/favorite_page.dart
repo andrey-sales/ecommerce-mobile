@@ -1,5 +1,3 @@
-import 'package:ecommerce/core/styles/color_style.dart';
-import 'package:ecommerce/core/styles/family_style.dart';
 import 'package:ecommerce/modules/home/domain/entities/product_entity.dart';
 import 'package:ecommerce/modules/home/domain/tags/favorite_page_tags.dart';
 import 'package:ecommerce/modules/home/favorites/presentation/components/favorite_card_widget.dart';

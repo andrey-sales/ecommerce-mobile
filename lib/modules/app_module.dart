@@ -1,5 +1,3 @@
-
-
 import 'package:dio/dio.dart';
 import 'package:ecommerce/modules/home/domain/mappers/router_mapper.dart';
 import 'package:ecommerce/modules/home/favorites/presentation/favorite_page.dart';
@@ -10,10 +8,14 @@ import 'home/home_module.dart';
 
 class AppModule extends Module {
 
+  final Dio? _dio;
+
+  AppModule({Dio? dio}) : _dio = dio;
+
   @override
   void binds(i) {
-    i.addSingleton(() => Dio());
-    i.addSingleton(() => FlutterSecureStorage(aOptions: AndroidOptions(encryptedSharedPreferences: true)));
+    i.addSingleton<Dio>(() => _dio ?? Dio());
+    i.addSingleton<FlutterSecureStorage>(() => FlutterSecureStorage(aOptions: AndroidOptions(encryptedSharedPreferences: true)));
   }
 
   @override
