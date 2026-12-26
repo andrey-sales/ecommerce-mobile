@@ -9,6 +9,6 @@ class GetFilteredProductsUseCase {
 
   GetFilteredProductsUseCase({required this.repository});
 
-  Future<List<ProductEntity>> call({required String value}) async => await repository.getProducts();
+  Future<List<ProductEntity>> call({required String value}) async => await repository.getFilteredProducts(value: value);
 
 }

@@ -1,58 +1,47 @@
-
-
 import 'dart:convert';
 
 import 'package:ecommerce/modules/home/domain/entities/product_entity.dart';
 import 'package:ecommerce/modules/home/domain/mappers/local_storage_mapper.dart';
-import 'package:flutter_modular/flutter_modular.dart';
+import 'package:ecommerce/modules/home/infra/datasources/product_local_datasource_interface.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-class ProductLocalDataSource {
+class ProductLocalDataSource implements IProductLocalDataSource {
 
-  final FlutterSecureStorage storage = Modular.get<FlutterSecureStorage>();
+  final FlutterSecureStorage _storage;
 
-  Future<void> saveFavorite({required ProductEntity product}) async {
+  ProductLocalDataSource(this._storage);
 
-      String? value = await storage.read(key: LocalStorageMapper.favorites);
+  Future<void> _lastWrite = Future.value();
 
-      if (value != null) {
-
-        List<dynamic> result = jsonDecode(value);
-
-        result.add(product.toMap());
-
-        await storage.write(
-            key: LocalStorageMapper.favorites, value: jsonEncode(result));
-      } else {
-        await storage.write(
-            key: LocalStorageMapper.favorites, value: jsonEncode([product.toMap()]));
-      }
-  }
-
-  Future<void> removeFavorite({required ProductEntity product}) async {
-
-    String? value = await storage.read(key: LocalStorageMapper.favorites);
-
-    if (value != null) {
-      List<dynamic> result = jsonDecode(value);
-
-      result.removeWhere((e) => e["id"] == product.id);
-
-      storage.write(key: LocalStorageMapper.favorites, value: jsonEncode(result));
-    }
-  }
-
+  @override
   Future<List<ProductEntity>> getFavorites() async {
+    final String? value = await _storage.read(key: LocalStorageMapper.favorites);
 
-    String? value = await storage.read(key: LocalStorageMapper.favorites);
+    if (value == null) { return []; }
 
-    if(value == null) { return []; }
-    else {
-
-      List<dynamic> list = jsonDecode(value);
-
-      return list.map((e) => ProductEntity.fromMap(e)).toList();
-    }
+    final List<dynamic> list = jsonDecode(value);
+    return list.map((e) => ProductEntity.fromMap(e)).toList();
   }
 
+  @override
+  Future<void> saveFavorite({required ProductEntity product}) =>
+      _update((favorites) => favorites.contains(product) ? favorites : [...favorites, product]);
+
+  @override
+  Future<void> removeFavorite({required ProductEntity product}) =>
+      _update((favorites) => favorites.where((e) => e != product).toList());
+
+  Future<void> _update(List<ProductEntity> Function(List<ProductEntity>) change) {
+    final Future<void> write = _lastWrite.then((_) async {
+      final List<ProductEntity> favorites = change(await getFavorites());
+
+      await _storage.write(
+          key: LocalStorageMapper.favorites,
+          value: jsonEncode(favorites.map((e) => e.toMap()).toList()));
+    });
+
+    _lastWrite = write.catchError((_) {});
+
+    return write;
+  }
 }

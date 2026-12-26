@@ -20,10 +20,12 @@ class ProductReviewWidget extends StatelessWidget {
       spacing: 5.0,
       children: [
         Icon(Icons.star, key: Key(ProductCardTAGs.ratingIcon),color: Colors.yellow,size: MediaQuery.of(context).size.width * 0.06),
-        Text("${rating.rate.toStringAsFixed(1)} ${HomeFormatUtil.formatReviewValueString(rating.count)}",
+        Flexible(child: Text("${rating.rate.toStringAsFixed(1)} ${HomeFormatUtil.formatReviewValueString(rating.count)}",
             key: Key(ProductCardTAGs.ratingTitle),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: MediaQuery.of(context).size.width * 0.035,color: ColorStyle.darkGray,
-                fontFamily: FamilyStyle.poppins, fontWeight: FontWeight.w600))
+                fontFamily: FamilyStyle.poppins, fontWeight: FontWeight.w600)))
       ],
     );
   }

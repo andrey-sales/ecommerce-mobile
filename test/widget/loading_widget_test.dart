@@ -1,31 +1,23 @@
-
-
-
 import 'package:ecommerce/modules/home/domain/tags/product_page_tags.dart';
 import 'package:ecommerce/modules/home/presentation/components/home_loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-void main() async {
+void main() {
 
-  testWidgets('Loading Widget test', (WidgetTester tester) async {
+  Future<void> pump(WidgetTester tester, String filter) => tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: HomeLoadingWidget(filter: filter))));
 
-      String filter = "Playstation";
+  testWidgets("shows what is being searched", (tester) async {
+    await pump(tester, "Playstation");
 
-      final widget = MaterialApp(
-        home: Scaffold(
-          body: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-                HomeLoadingWidget(key: Key(ProductPageTAGs.homeLoading), filter: filter),
-            ])));
+    expect(find.byKey(Key(ProductPageTAGs.homeLoadingIndicator)), findsOneWidget);
+    expect(find.text("Searching for Playstation ..."), findsOneWidget);
+  });
 
-      await tester.pumpWidget(widget);
+  testWidgets("shows a generic text without filter", (tester) async {
+    await pump(tester, "");
 
-      expect(find.byKey(Key(ProductPageTAGs.homeLoadingTitle)), findsOneWidget);
-      expect(find.byKey(Key(ProductPageTAGs.homeLoading)), findsOneWidget);
-      expect(find.byKey(Key(ProductPageTAGs.homeLoadingTitle)), isA<Text>());
-      expect(find.text(filter), findsOneWidget);
-
-    });
+    expect(find.text("Searching Products..."), findsOneWidget);
+  });
 }

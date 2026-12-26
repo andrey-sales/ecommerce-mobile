@@ -23,8 +23,14 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void initState() {
-    store.init();
     super.initState();
+    store.init();
+  }
+
+  @override
+  void dispose() {
+    store.dispose();
+    super.dispose();
   }
 
   @override

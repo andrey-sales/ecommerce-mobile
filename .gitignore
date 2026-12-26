@@ -1,0 +1,17 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+/android/app/debug
+/android/app/profile
+/android/app/release
